@@ -1,0 +1,60 @@
+{
+  "schema": "revisati-radar-v1",
+  "checkedAt": "2026-11-27",
+  "entries": [
+    {
+      "id": "iprejun-2026",
+      "name": "IPREJUN",
+      "role": "Analista de Planejamento, Gestão e Orçamento — Informática",
+      "board": "VUNESP",
+      "location": "Jundiaí, SP",
+      "area": "ti",
+      "start": "2026-11-16",
+      "end": "2026-12-15",
+      "exam": "2027-02-21",
+      "status": "published",
+      "details": "1 vaga. Salário-base de R$ 15.123,99. Confira os requisitos e as atualizações no edital.",
+      "source": "https://www.vunesp.com.br/IPJU2601",
+      "profileId": "iprejun"
+    },
+    {
+      "id": "trf3-2026",
+      "name": "TRF da 3ª Região",
+      "role": "Analista e Técnico Judiciário — especialidades de TI",
+      "board": "VUNESP",
+      "location": "SP e MS",
+      "area": "tribunais",
+      "start": "2026-11-04",
+      "end": "2026-11-23",
+      "exam": "2027-01-31",
+      "status": "published",
+      "details": "Prazo informado pelo TRF3 encerrado em 23/11; confira eventuais retificações. Não pressupõe que você esteja inscrito.",
+      "source": "https://web.trf3.jus.br/noticias-sjsp/Noticiar/ExibirNoticia/2462-inscricoes-abertas-para-concurso-de-servidores-da"
+    },
+    {
+      "id": "cetesb-2026",
+      "name": "CETESB",
+      "role": "Analista de Tecnologia da Informação",
+      "board": "FCC",
+      "location": "Grande São Paulo, SP",
+      "area": "ti",
+      "start": "2026-11-12",
+      "end": "2026-12-14",
+      "exam": "2027-02-21",
+      "status": "published",
+      "details": "4 vagas de TI. Verifique especialidades, formação e horário das provas no edital.",
+      "source": "https://semil.sp.gov.br/2026/11/governo-de-sp-lanca-concurso-para-a-cetesb-com-107-vagas-em-12-regioes-do-estado/"
+    },
+    {
+      "id": "anpd-2027",
+      "name": "ANPD",
+      "role": "Nova carreira — especialidades ainda a confirmar",
+      "board": "A confirmar",
+      "location": "A confirmar",
+      "area": "ti",
+      "status": "forecast",
+      "details": "MGI informou concurso autorizado para 50 vagas com edital em preparação e realização prevista para 2027. Aderência a TI e requisitos de ADS ainda não confirmados.",
+      "source": "https://www.gov.br/gestao/pt-br/assuntos/noticias/2026/novembro/mgi-vai-convocar-mais-1-300-aprovados-do-cpnu-1-em-novembro-anuncia-esther-dweck"
+    }
+  ]
+}

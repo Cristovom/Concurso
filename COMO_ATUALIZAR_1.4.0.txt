@@ -1,0 +1,51 @@
+REVISATI 1.4.0 — MÚLTIPLOS CONCURSOS E RADAR
+
+Base conferida: arquivos do repositório Cristovom/Concurso, versão 1.3.0.
+Este ZIP é incremental. Não exclua os arquivos que já existem no repositório.
+
+ANTES DE PUBLICAR
+No mesmo PWA/navegador do celular, exporte:
+- Configurações > backup JSON dos flashcards.
+- Provas > Diagnósticos > Backup integral / Resgate.
+- Provas oficiais > backup JSON.
+- Simulados semanais > backup de todos os simulados.
+Guarde esses arquivos fora do navegador. Não limpe os dados do site.
+
+PUBLICAÇÃO
+Extraia o conteúdo deste ZIP na raiz do repositório Concurso e substitua os
+arquivos de mesmo nome. Mantenha docs/, packs/, ícones, manifest.webmanifest,
+provas-data.json e quaisquer outros arquivos existentes. Depois:
+  git add .
+  git commit -m "Revisa TI 1.4.0 - concursos e radar"
+  git push origin main
+Abra o endereço já instalado com internet. Não é necessário reinstalar.
+Confira a versão em Configurações e a existência dos seus diagnósticos.
+
+SEPARAÇÃO
+IPREJUN utiliza as chaves originais, sem migração ou cópia destrutiva:
+  IndexedDB revisati-iprejun-db; localStorage iprejun-training-v1,
+  revisati-oficiais-v1, revisati-weekly-v1 e fallback revisati_iprejun_2027.
+Outros concursos utilizam um IndexedDB e chaves próprias.
+TRF é um espaço de planejamento vazio: região, cargo, banca e edital a definir.
+As provas oficiais originais de São Bernardo e Santo André continuam no IPREJUN.
+Para outros concursos, cadastre links dos materiais e importe provas estruturadas
+em JSON no módulo Provas. Pacotes de outros concursos devem conter profileId igual
+ao identificador exibido na tela de importação. Não há conversão automática de PDF.
+O formato revisati-weekly-v1 permanece compatível com os pacotes IPREJUN.
+Em novos perfis aceita 1–200 questões de 5 alternativas A–E, duração e matérias
+próprias. Para uma prova oficial, use kind: official e sourceUrl com a fonte.
+Para reaproveitar cartões: Configurações > Exportar cartões para outro concurso,
+selecione o outro concurso e importe o arquivo, sem copiar o histórico.
+
+RADAR
+radar.json é um catálogo editorial inicial com fontes oficiais, conferido em
+27/11/2026. Atualizar catálogo busca a versão publicada desse JSON; não rastreia
+sites por si só. Para atualizar oportunidades, publique nova versão de radar.json
+com checkedAt e entries. Status usa as datas registradas no catálogo.
+Oportunidades previstas não significam edital ou elegibilidade confirmados.
+
+VALIDAÇÃO
+Sintaxe JS/JSON e testes isolados de namespace, preservação de chaves, seleção,
+validação de pacotes e cálculo de pontuação passaram. O navegador local bloqueou
+acesso ao servidor de teste; a validação de interface/PWA em dispositivo real é
+necessária. Não houve alteração no GitHub nem acesso ao histórico do celular.
