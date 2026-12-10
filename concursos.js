@@ -177,11 +177,12 @@ async function refresh() {
 }
 
 function showSection() {
-  const radar = location.hash === '#radar';
-  $('radar').hidden = !radar;
-  $('meus-concursos').hidden = radar;
-  $('link-personal').setAttribute('aria-current', radar ? 'false' : 'page');
-  $('link-radar').setAttribute('aria-current', radar ? 'page' : 'false');
+  const section = ['#radar','#cronograma'].includes(location.hash) ? location.hash.slice(1) : 'meus-concursos';
+  for (const [id, link] of [['radar','link-radar'],['cronograma','link-agenda'],['meus-concursos','link-personal']]) {
+    $(id).hidden = section !== id;
+    $(link).setAttribute('aria-current', section === id ? 'page' : 'false');
+  }
+  if (section === 'cronograma') Cronograma.open();
 }
 
 function addFromRadar(id) {

@@ -6,6 +6,7 @@
 .matrix th:not(:first-child),.matrix td:not(:first-child){text-align:right}.matrix caption{text-align:left;color:var(--muted);margin-bottom:8px}
 #edital details{margin:12px 0}#edital summary{cursor:pointer;font-weight:700}#edital li{margin:5px 0}
 .section-nav{margin:22px 0 26px}.section-nav [aria-current="page"]{border-color:var(--accent);color:var(--accent)}
+#cronograma summary{font-weight:700;cursor:pointer}#cronograma fieldset{border:0;padding:0;margin:16px 0}.checks{display:flex;gap:8px 16px;flex-wrap:wrap}.checks label{display:flex;align-items:center;gap:6px;font-size:14px;margin:0}.checks input{width:auto}.day-block{overflow-wrap:anywhere}.day-block h3{margin:0 0 7px}.day-block .actions{margin-top:10px}.day-block a{color:var(--accent)}#plan-import{width:auto;max-width:100%}#block-form .actions{margin-top:16px}#plan-editor{max-height:90vh;overflow:auto}
 </style></head><body>
 <main>
   <header class="row">
@@ -14,6 +15,7 @@
   </header>
   <nav class="actions section-nav" aria-label="Concursos">
     <a class="btn" href="#meus-concursos" id="link-personal">Meus concursos</a>
+    <a class="btn" href="#cronograma" id="link-agenda">Cronograma</a>
     <a class="btn" href="#radar" id="link-radar">Radar</a>
   </nav>
 
@@ -57,6 +59,29 @@
     </section>
   </section>
 
+  <section id="cronograma" hidden>
+    <h1>Cronograma de estudos</h1>
+    <p class="muted">Organize um bloco de estudo por dia. Os prazos vêm dos editais vinculados aos seus concursos.</p>
+    <div class="actions"><button class="btn" id="prev-week">← Semana anterior</button><button class="btn" id="this-week">Semana atual</button><button class="btn" id="next-week">Próxima semana →</button></div>
+    <h2 id="week-title" class="section"></h2>
+    <details class="card" id="plan-options"><summary>Planejar semana</summary>
+      <form id="generate-week">
+        <fieldset><legend>Concursos para os blocos de estudo</legend><div class="checks" id="plan-profiles"></div></fieldset>
+        <fieldset><legend>Dias de estudo</legend><div class="checks" id="plan-days"></div></fieldset>
+        <div class="grid"><label>Início<input id="plan-time" type="time" value="07:30" required></label>
+        <label>Duração em minutos<input id="plan-min" type="number" value="90" min="5" max="480" required></label></div>
+        <p class="muted">Os blocos alternam os concursos selecionados e usam temas do respectivo edital. A geração preenche dias livres a partir de hoje, até a véspera da prova.</p>
+        <button class="btn primary">Preencher dias livres</button>
+      </form>
+    </details>
+    <p id="plan-msg" role="status"></p>
+    <div id="week-days" class="list"></div>
+    <details class="card section"><summary>Backup do cronograma</summary>
+      <p>Exporte todas as semanas. Ao importar em outro navegador, restaure primeiro os perfis em Meus concursos. Dias já ocupados mantêm o bloco local.</p>
+      <div class="actions"><button class="btn" id="plan-export">Exportar cronograma JSON</button>
+      <label class="btn" for="plan-import">Importar cronograma JSON</label><input type="file" id="plan-import" accept=".json,application/json"></div>
+    </details>
+  </section>
   <section id="radar" hidden>
     <div class="row">
       <h1>Radar de concursos</h1>
@@ -72,8 +97,17 @@
     <p class="notice tiny">Catálogo editorial. Confira prazos, requisitos e retificações na fonte oficial.</p>
   </section>
 </main>
+<dialog id="plan-editor"><form id="block-form"><h2 id="block-title">Bloco de estudo</h2>
+<label>Concurso<select id="block-profile" required></select></label>
+<label>Tema<input id="block-topic" required maxlength="500"></label>
+<div class="grid"><label>Início<input type="time" id="block-time" required></label>
+<label>Minutos<input type="number" min="5" max="480" id="block-min" required></label></div>
+<div class="actions"><button class="btn primary">Salvar bloco</button><button class="btn" type="button" id="block-cancel">Cancelar</button></div>
+</form></dialog>
 <dialog id="editor"><form id="editor-form"><h2 id="edit-title">Novo concurso</h2><input type="hidden" id="pid"><input type="hidden" id="pcatalog"><label for="pname">Nome do concurso</label><input id="pname" required maxlength="90"><label for="pedital">Edital vinculado</label><select id="pedital"></select><label for="prole">Cargo / especialidade</label><input id="prole" maxlength="200"><div class="grid"><div><label for="pboard">Banca</label><input id="pboard" maxlength="60"></div><div><label for="pdate">Data da prova</label><input id="pdate" type="date"></div></div><div class="grid"><div><label for="parea">Área</label><select id="parea"><option value="ti">TI geral</option><option value="tribunais">Tribunais · TI</option></select></div><div><label for="pstatus">Situação pessoal</label><select id="pstatus"><option>Planejamento</option><option>Em preparação</option><option>Inscrito</option><option>Concluído</option></select></div></div><div class="actions" style="margin-top:18px"><button class="btn primary">Salvar</button><button class="btn" type="button" id="cancel">Cancelar</button></div></form></dialog>
 <script src="./profiles.js"></script>
 <script src="./editais.js"></script>
+<script src="./agenda.js"></script>
+<script src="./cronograma.js"></script>
 <script src="./concursos.js"></script>
 </body></html>
