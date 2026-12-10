@@ -18,6 +18,21 @@
       "profileId": "iprejun"
     },
     {
+      "id": "carapicuiba-cmc-02-2026",
+      "name": "Câmara de Carapicuíba",
+      "role": "Técnico em Tecnologia da Informação",
+      "board": "Instituto ISET",
+      "location": "Carapicuíba, SP",
+      "area": "ti",
+      "start": "2026-11-16",
+      "end": "2026-12-06",
+      "exam": "2027-01-17",
+      "status": "published",
+      "checkedAt": "2026-12-09",
+      "details": "Edital CMC 02/2026, cargo 02. Confira a convocação e os avisos no Instituto ISET.",
+      "source": "https://iset.selecao.net.br/informacoes/49/"
+    },
+    {
       "id": "trf3-2026",
       "name": "TRF da 3ª Região",
       "role": "Analista e Técnico Judiciário — especialidades de TI",

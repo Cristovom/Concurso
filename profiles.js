@@ -1,2 +1,109 @@
-/* Revisa TI 1.4: immutable legacy namespace, local study workspaces. */
-(()=>{'use strict';const key='revisati-profiles-v1',activeKey='revisati-active-profile-v1';const defaults=[{id:'iprejun',name:'IPREJUN',role:'Analista de Planejamento, Gestão e Orçamento — Informática',board:'VUNESP',date:'2027-02-21',area:'ti',status:'Em preparação'},{id:'trf',name:'TRF',role:'TI — cargo e região a definir',board:'',date:'',area:'tribunais',status:'Planejamento'}];const validId=s=>typeof s==='string'&&/^[a-z0-9][a-z0-9-]{0,63}$/.test(s);function all(){try{const x=JSON.parse(localStorage.getItem(key)||'[]');const m=new Map(defaults.map(p=>[p.id,{...p}]));if(Array.isArray(x))for(const p of x){if(p&&validId(p.id)&&typeof p.name==='string'&&p.name.trim())m.set(p.id,{...m.get(p.id),...p});}return [...m.values()]}catch(e){return defaults.map(p=>({...p}))}}function save(a){localStorage.setItem(key,JSON.stringify(a))}function get(id){return all().find(p=>p.id===id)}function active(){let u=new URLSearchParams(location.search).get('profile');try{return get(u)||get(localStorage.getItem(activeKey))||get('iprejun')}catch(e){return get('iprejun')}}function select(id){if(!get(id))throw Error('Concurso não encontrado.');localStorage.setItem(activeKey,id);return id}function put(p){if(!validId(p.id)||!p.name?.trim())throw Error('Nome ou identificador inválido');let a=all().filter(x=>x.id!==p.id);a.push(p);save(a);return p}function create(p){let id='c-'+(crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random().toString(36).slice(2));return put({...p,id})}function ls(base,id){return id==='iprejun'?base:base+'::'+id}function db(id){return id==='iprejun'?'revisati-iprejun-db':'revisati-concurso-db-'+id}function url(page,id){return './'+page+'?profile='+encodeURIComponent(id)}window.RTProfiles={all,get,active,select,put,create,ls,db,url,validId};})();
+/* The legacy IPREJUN and TRF storage identifiers remain stable. */
+(() => {
+  'use strict';
+
+  const key = 'revisati-profiles-v1';
+  const activeKey = 'revisati-active-profile-v1';
+  const legacy = [
+    {id: 'iprejun', catalogId: 'iprejun-2026', name: 'IPREJUN', role: 'Analista de Planejamento, Gestão e Orçamento — Informática', board: 'VUNESP', date: '2027-02-21', area: 'ti', status: 'Em preparação'},
+    {id: 'trf', name: 'TRF', role: 'TI — cargo e região a definir', board: '', date: '', area: 'tribunais', status: 'Planejamento'},
+  ];
+  const recovered = new Set();
+  let initialization;
+
+  const validId = value => typeof value === 'string' && /^[a-z0-9][a-z0-9-]{0,63}$/.test(value);
+  const ls = (base, id) => id === 'iprejun' ? base : base + '::' + id;
+  const db = id => id === 'iprejun' ? 'revisati-iprejun-db' : 'revisati-concurso-db-' + id;
+  const url = (page, id) => './' + page + (id ? '?profile=' + encodeURIComponent(id) : '');
+
+  function read(key) {
+    try { return localStorage.getItem(key); }
+    catch { return null; }
+  }
+
+  function savedProfiles() {
+    try {
+      const profiles = JSON.parse(read(key));
+      return Array.isArray(profiles)
+        ? profiles.filter(p => p && validId(p.id) && typeof p.name === 'string' && p.name.trim())
+        : [];
+    } catch { return []; }
+  }
+
+  function hasLegacyLocalData(id) {
+    if (read(activeKey) === id) return true;
+    const keys = ['revisati-weekly-v1', 'revisati_iprejun_2027', 'revisati-materials-v1'].map(key => ls(key, id));
+    if (id === 'iprejun') keys.push('iprejun-training-v1', 'revisati-oficiais-v1');
+    return keys.some(key => read(key) !== null);
+  }
+
+  function hasLegacyFlashcards(id) {
+    return new Promise(resolve => {
+      if (!window.indexedDB) return resolve(false);
+      let request;
+      try { request = indexedDB.open(db(id)); }
+      catch { return resolve(false); }
+      request.onupgradeneeded = () => request.transaction.abort();
+      request.onerror = request.onblocked = () => resolve(false);
+      request.onsuccess = () => {
+        const connection = request.result;
+        try {
+          const lookup = connection.transaction('state', 'readonly').objectStore('state').get('main');
+          lookup.onsuccess = () => resolve(Boolean(lookup.result));
+          lookup.onerror = () => resolve(false);
+        } catch { resolve(false); }
+        finally { connection.close(); }
+      };
+    });
+  }
+
+  function all() {
+    const profiles = new Map(legacy.filter(p => recovered.has(p.id) || hasLegacyLocalData(p.id)).map(p => [p.id, {...p}]));
+    for (const p of savedProfiles()) profiles.set(p.id, p);
+    return [...profiles.values()];
+  }
+
+  function ready() {
+    initialization ??= Promise.all(legacy.map(async p => {
+      if (!get(p.id) && await hasLegacyFlashcards(p.id)) recovered.add(p.id);
+    }));
+    return initialization;
+  }
+
+  function get(id) {
+    return all().find(p => p.id === id);
+  }
+
+  function active() {
+    const id = new URLSearchParams(location.search).get('profile');
+    return get(id) || get(read(activeKey)) || get('iprejun') || all()[0] || null;
+  }
+
+  function select(id) {
+    if (!get(id)) throw Error('Concurso não encontrado.');
+    localStorage.setItem(activeKey, id);
+    return id;
+  }
+
+  function put(profile) {
+    if (!validId(profile.id) || !profile.name?.trim()) throw Error('Nome ou identificador inválido.');
+    const profiles = all().filter(p => p.id !== profile.id);
+    localStorage.setItem(key, JSON.stringify([...profiles, profile]));
+    return profile;
+  }
+
+  function create(profile) {
+    const id = 'c-' + (crypto.randomUUID ? crypto.randomUUID() : Date.now() + '-' + Math.random().toString(36).slice(2));
+    return put({...profile, id});
+  }
+
+  function legacyAccess() {
+    const requested = new URLSearchParams(location.search).get('profile');
+    if (!requested || requested === 'iprejun') return true;
+    document.documentElement.hidden = true;
+    location.replace(url('index.html', active()?.id));
+    return false;
+  }
+
+  window.RTProfiles = {all, ready, get, active, select, put, create, ls, db, url, validId, legacyAccess};
+})();

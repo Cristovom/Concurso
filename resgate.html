@@ -6,8 +6,10 @@
 <div class="card"><h2>Restaurar backup</h2><p>Utilize somente se os dados desaparecerem ou ao migrar para outro navegador. Antes de substituir dados existentes, a ferramenta cria automaticamente uma cópia de segurança do estado atual.</p><label for="file">Escolher backup JSON</label><input id="file" type="file" accept="application/json,.json"><div class="buttons"><button class="btn danger" onclick="restore()">Restaurar respostas a partir do JSON</button></div></div>
 <div class="card"><h2>Como manter seus resultados</h2><ol><li>Abra esta página <b>pelo GitHub Pages, no mesmo celular usado nos simulados</b>.</li><li>Verifique se aparecem dois simulados concluídos.</li><li>Baixe o JSON e guarde uma cópia fora do aplicativo (Downloads, Drive etc.).</li><li>Somente depois publique o pacote atualizado.</li><li>Abra esta página novamente e verifique se as duas provas continuam concluídas.</li></ol><p class="sm">Endereço esperado: <code>https://cristovom.github.io/Concurso/resgate.html</code>. Se abrir um arquivo local <code>file://</code> ou outro domínio, o navegador não terá acesso ao mesmo armazenamento.</p></div>
 <a class="btn" href="./simulados.html">Voltar aos simulados</a></main>
+<script src="./profiles.js"></script>
 <script>
-'use strict';const KEY='iprejun-training-v1';const $=id=>document.getElementById(id);
+'use strict';
+const legacyAccess=RTProfiles.legacyAccess();const KEY='iprejun-training-v1';const $=id=>document.getElementById(id);
 function inspect(s){if(!s||!Array.isArray(s.sessions)||s.sessions.length!==3||!s.notes||typeof s.notes!=='object')throw Error('Este arquivo não tem a estrutura dos 3 simulados.');for(const [i,x] of s.sessions.entries()){if(x!==null){if(!Array.isArray(x.answers)||x.answers.length!==50||!Array.isArray(x.doubts)||x.doubts.length!==50)throw Error('Dados incompletos no simulado '+(i+1));if(!x.answers.every(v=>v===null||Number.isInteger(v)&&v>=0&&v<5))throw Error('Uma resposta está inválida no simulado '+(i+1));}}return s}
 function source(){const raw=localStorage.getItem(KEY);return raw?inspect(JSON.parse(raw)):null}
 function download(name,data){const b=new Blob([JSON.stringify(data,null,2)],{type:'application/json;charset=utf-8'}),url=URL.createObjectURL(b),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000)}
@@ -18,5 +20,5 @@ function backup(){try{const s=source();if(!s)throw Error('Não foram encontrados
 async function restore(){try{let f=$('file').files?.[0];if(!f)throw Error('Escolha um arquivo .json primeiro.');let raw=JSON.parse(await f.text());let next=inspect(raw?.diagnostic??raw);let current=source();let currentN=current?.sessions.filter(s=>s?.finishedAt).length||0,nextN=next.sessions.filter(s=>s?.finishedAt).length;const prompt='O arquivo tem '+nextN+' simulado(s) concluído(s). O celular tem '+currentN+'. Restaurar o arquivo vai substituir os dados de diagnóstico existentes. Continuar?';if(!confirm(prompt))return;
 if(current){download('REVISATI_ANTES_RESTAURACAO_'+timestamp()+'.json',archive(current,'automatic-before-restore'));if(!confirm('Um backup do estado atual foi gerado. Confirme NOVAMENTE para substituir os dados.'))return}
 localStorage.setItem(KEY,JSON.stringify(next));let verify=source();if(JSON.stringify(verify)!==JSON.stringify(next))throw Error('Erro de verificação após gravação');loadStatus();alert('Restauração confirmada. Confira os resultados em Meu desempenho.')}catch(e){alert('Não foi possível restaurar: '+e.message)}}
-loadStatus();
+if(legacyAccess)loadStatus();
 </script></body></html>

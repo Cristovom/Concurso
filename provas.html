@@ -10,8 +10,10 @@
 </style>
 </head>
 <body><main class="container"><header class="top"><a class="brand" href="./index.html?profile=iprejun"><span class="brandmark">RT</span><span><strong>Revisa TI</strong><small>LABORATÓRIO DE PROVAS</small></span></a><div class="headright"><a class="btn small ghost" href="./index.html?profile=iprejun">← Flashcards</a><button class="btn small" id="downloadbackup">Exportar histórico</button><label class="btn small" for="uploadbackup">Importar histórico<input id="uploadbackup" type="file" accept=".json,application/json" style="display:none"></label><span class="version">Versão 1.2.0</span></div></header><div id="root"><div class="card">Carregando biblioteca de provas…</div></div><footer class="footer">Provas e editais de concursos anteriores fornecidos pelo usuário. Questões oficiais ficam nos respectivos PDFs, sem transcrição no site. O progresso é salvo apenas neste navegador.</footer></main>
+<script src="./profiles.js"></script>
 <script>
 'use strict';
+const legacyAccess=RTProfiles.legacyAccess();
 const KEY='revisati-oficiais-v1';const CHOICES=['A','B','C','D','E'];
 let data={},store={attempts:{sbc:[],santo:[]},current:{sbc:null,santo:null}},activeExam=null,activeN=1,tab='home',showOfficialKey=false,nowStamp=null;
 const $=id=>document.getElementById(id);const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -58,6 +60,6 @@ document.addEventListener('input',ev=>{let el=ev.target;if(!el.dataset.note)retu
 async function boot(){load();try{let response=await fetch('./provas-data.json',{cache:'no-store'});if(!response.ok)throw Error('Não foi possível carregar os gabaritos');data=await response.json();for(let [k,v] of Object.entries(data)){if(v.questions.length!==50||v.questions.some(q=>!CHOICES.includes(q.answer)))throw Error('Dados inválidos na prova '+k)}let url=new URL(location.href);let exam=url.searchParams.get('exam');if(exam&&data[exam]){activeExam=exam;if(session(exam))tab=session(exam).finishedAt?'result':'take';else tab='library'}render()}catch(e){$('root').innerHTML=`<div class="card"><h2>Erro na biblioteca</h2><p>${esc(e.message)}. Verifique se todos os arquivos do ZIP foram publicados na mesma pasta.</p><a class="btn" href="./index.html?profile=iprejun">Voltar ao Revisa TI</a></div>`}}
 $('uploadbackup').addEventListener('change',async event=>{const file=event.target.files?.[0];if(!file)return;try{const payload=JSON.parse(await file.text());const next=payload.store||payload;if(!next||!next.current||!next.attempts||!Array.isArray(next.attempts.sbc)||!Array.isArray(next.attempts.santo))throw Error('Backup de provas oficiais inválido.');if(!confirm('Restaurar esse backup? O histórico de provas oficiais deste navegador será substituído. Os flashcards não serão modificados.'))return;store=next;save();go('home');alert('Histórico de provas oficiais restaurado.')}catch(e){alert('Falha ao importar: '+e.message)}finally{event.target.value=''}});
 setInterval(()=>{if(tab!=='take'||!activeExam||!data[activeExam])return;const s=session(activeExam);if(!s||s.finishedAt)return;let remaining=data[activeExam].time*60000-(Date.now()-s.startedAt);let clock=$('clock');if(clock)clock.textContent=formatTime(remaining);if(remaining<=0){s.finishedAt=Date.now();store.attempts[activeExam].push(JSON.parse(JSON.stringify(s)));save();go('result',activeExam);alert('O tempo da prova terminou. Sua folha de respostas foi corrigida.')}},1000);
-boot();
+if(legacyAccess)boot();
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script></body></html>

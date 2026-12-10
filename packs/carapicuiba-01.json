@@ -1,0 +1,576 @@
+{
+  "schema": "revisati-weekly-v1",
+  "id": "carapicuiba-titi-01",
+  "editalId": "carapicuiba-cmc-02-2026",
+  "title": "Carapicuíba 01 — Técnico em Tecnologia da Informação",
+  "edition": "2026-12-09",
+  "durationMinutes": 180,
+  "description": "Simulado autoral com 40 questões na matriz do ISET. Quatro alternativas por questão neste treino.",
+  "passages": {
+    "chamados": "Nas primeiras semanas, a equipe resolvia as falhas mais comuns e encerrava os chamados sem registrar o que havia sido feito. Ao começar a registrar a causa do problema e a solução aplicada, os técnicos passaram a reaproveitar parte do diagnóstico nos atendimentos seguintes. Essa prática reduziu o retrabalho, embora as falhas ainda ocorressem."
+  },
+  "questions": [
+    {
+      "id": "cmc-01",
+      "cat": "Língua Portuguesa",
+      "topic": "Interpretação",
+      "q": "Qual é o argumento central do texto?",
+      "options": [
+        "Registrar a causa e a solução facilita o trabalho em chamados recorrentes.",
+        "O registro deve ser feito apenas para interromper os chamados.",
+        "A equipe precisa trocar todos os equipamentos que apresentaram falhas.",
+        "Qualquer registro elimina de imediato todas as falhas recorrentes."
+      ],
+      "answer": "A",
+      "why": "O texto relaciona documentação e redução de retrabalho. Ele não descreve substituição generalizada nem promete que as falhas deixarão de ocorrer.",
+      "passage": "chamados"
+    },
+    {
+      "id": "cmc-02",
+      "cat": "Língua Portuguesa",
+      "topic": "Coesão",
+      "q": "No texto, a expressão “essa prática” retoma qual ação?",
+      "options": [
+        "Trocar o computador do usuário",
+        "Prestar atendimento apenas de manhã",
+        "Aumentar o volume de chamados",
+        "Registrar a causa do problema e a solução aplicada."
+      ],
+      "answer": "D",
+      "why": "O demonstrativo retoma a ação descrita na frase anterior.",
+      "passage": "chamados"
+    },
+    {
+      "id": "cmc-03",
+      "cat": "Língua Portuguesa",
+      "topic": "Conectivos",
+      "q": "Em “Embora tivesse pouco tempo, a equipe revisou o relatório”, 'embora' introduz ideia de",
+      "options": [
+        "condição.",
+        "causa.",
+        "concessão.",
+        "finalidade."
+      ],
+      "answer": "C",
+      "why": "O tempo curto representa um obstáculo que não impediu a revisão."
+    },
+    {
+      "id": "cmc-04",
+      "cat": "Língua Portuguesa",
+      "topic": "Crase",
+      "q": "Assinale a frase que segue a norma-padrão quanto ao uso da crase.",
+      "options": [
+        "A técnica enviou o relatório à todos os setores.",
+        "A técnica encaminhou a solicitação à chefia.",
+        "A técnica entregou as cópias à Pedro.",
+        "A técnica começou à revisar os anexos."
+      ],
+      "answer": "B",
+      "why": "Em 'à chefia' se unem a preposição exigida por 'encaminhar' e o artigo que acompanha 'chefia'. As demais construções não admitem essa fusão."
+    },
+    {
+      "id": "cmc-05",
+      "cat": "Língua Portuguesa",
+      "topic": "Concordância verbal",
+      "q": "Assinale a frase em conformidade com a norma-padrão.",
+      "options": [
+        "Haviam dois chamados pendentes no início do expediente.",
+        "Existia dois chamados pendentes no início do expediente.",
+        "Fazem dois dias que o setor aguarda a peça.",
+        "Havia dois chamados pendentes no início do expediente."
+      ],
+      "answer": "D",
+      "why": "O verbo haver com sentido de existir é impessoal. Nesse emprego, permanece na terceira pessoa do singular."
+    },
+    {
+      "id": "cmc-06",
+      "cat": "Língua Portuguesa",
+      "topic": "Pontuação",
+      "q": "Qual frase separa corretamente o vocativo?",
+      "options": [
+        "Marina confira a data, do agendamento.",
+        "Marina confira, a data do agendamento.",
+        "Marina, confira a data do agendamento.",
+        "Marina confira a data do, agendamento."
+      ],
+      "answer": "C",
+      "why": "Aqui 'Marina' identifica quem está sendo chamado e deve ser isolado do restante da frase."
+    },
+    {
+      "id": "cmc-07",
+      "cat": "Língua Portuguesa",
+      "topic": "Regência",
+      "q": "Considerando o sentido de obedecer, assinale a construção adequada à norma-padrão.",
+      "options": [
+        "A equipe obedeceu das orientações do edital.",
+        "A equipe obedeceu pelas orientações do edital.",
+        "A equipe obedeceu com as orientações do edital.",
+        "A equipe obedeceu às orientações do edital."
+      ],
+      "answer": "D",
+      "why": "Obedecer exige complemento introduzido pela preposição 'a'. Antes de 'as orientações', a fusão é indicada em 'às'."
+    },
+    {
+      "id": "cmc-08",
+      "cat": "Língua Portuguesa",
+      "topic": "Reescrita",
+      "q": "Qual reescrita conserva o sentido de “Como o sistema estava indisponível, o setor prorrogou o prazo”?",
+      "options": [
+        "O setor prorrogou o prazo porque o sistema estava indisponível.",
+        "O setor prorrogou o prazo, embora o sistema permanecesse disponível.",
+        "O sistema ficou indisponível porque o setor prorrogou o prazo.",
+        "O setor prorrogou o prazo para que o sistema ficasse indisponível."
+      ],
+      "answer": "A",
+      "why": "A indisponibilidade é a causa, e a prorrogação é a consequência. As demais versões invertem ou alteram essa relação."
+    },
+    {
+      "id": "cmc-09",
+      "cat": "Língua Portuguesa",
+      "topic": "Tempos e modos verbais",
+      "q": "Em “Se o procedimento funcionasse, a equipe retomaria o atendimento”, qual forma apresenta a condição hipotética?",
+      "options": [
+        "procedimento",
+        "funcionasse",
+        "retomaria",
+        "atendimento"
+      ],
+      "answer": "B",
+      "why": "'Funcionasse' está no pretérito imperfeito do subjuntivo e encabeça o conteúdo da condição introduzida por 'se'."
+    },
+    {
+      "id": "cmc-10",
+      "cat": "Língua Portuguesa",
+      "topic": "Semântica",
+      "q": "Em “a fila de chamados engoliu a manhã”, o emprego figurado de 'engoliu' indica que a fila",
+      "options": [
+        "interrompeu apenas a primeira tarefa do dia.",
+        "ocupou grande parte do tempo disponível.",
+        "desapareceu antes do expediente.",
+        "estava organizada por horário de abertura."
+      ],
+      "answer": "B",
+      "why": "O verbo empresta à fila a ideia de consumir o tempo que havia para outras tarefas."
+    },
+    {
+      "id": "cmc-11",
+      "cat": "Raciocínio Lógico-Matemático",
+      "topic": "Negação de quantificadores",
+      "q": "Qual frase nega corretamente “Todos os chamados foram classificados”?",
+      "options": [
+        "Pelo menos um chamado não foi classificado.",
+        "Todos os chamados ficaram sem classificação.",
+        "Nenhum chamado foi classificado.",
+        "Pelo menos um chamado foi classificado."
+      ],
+      "answer": "A",
+      "why": "Para negar que todos têm uma propriedade, basta afirmar que existe um caso sem essa propriedade."
+    },
+    {
+      "id": "cmc-12",
+      "cat": "Raciocínio Lógico-Matemático",
+      "topic": "Conjuntos",
+      "q": "Das 30 máquinas de um setor, 18 têm uma ferramenta de inventário e 16 têm monitoramento. Se 8 têm as duas, quantas não têm nenhuma delas?",
+      "options": [
+        "8",
+        "12",
+        "4",
+        "6"
+      ],
+      "answer": "C",
+      "why": "Há 18 + 16 − 8 = 26 máquinas na união dos grupos. Sobram 4 fora dos dois."
+    },
+    {
+      "id": "cmc-13",
+      "cat": "Raciocínio Lógico-Matemático",
+      "topic": "Porcentagem",
+      "q": "O valor de uma peça subiu 20% e depois caiu 20% sobre o novo preço. Em relação ao primeiro preço, o valor final ficou",
+      "options": [
+        "20% menor.",
+        "4% menor.",
+        "4% maior.",
+        "igual."
+      ],
+      "answer": "B",
+      "why": "Os fatores 1,20 e 0,80 se multiplicam. O resultado 0,96 corresponde a 96% do valor inicial."
+    },
+    {
+      "id": "cmc-14",
+      "cat": "Raciocínio Lógico-Matemático",
+      "topic": "Probabilidade",
+      "q": "Entre seis equipamentos, dois estão com defeito. Ao sortear dois equipamentos sem reposição, qual é a probabilidade de que os dois estejam com defeito?",
+      "options": [
+        "1/15",
+        "1/9",
+        "2/15",
+        "1/3"
+      ],
+      "answer": "A",
+      "why": "A chance do primeiro é 2/6. Após retirá-lo, a chance do segundo é 1/5. O produto é 1/15."
+    },
+    {
+      "id": "cmc-15",
+      "cat": "Raciocínio Lógico-Matemático",
+      "topic": "Estatística",
+      "q": "Qual é a mediana dos tempos de atendimento (em minutos) 4, 9, 12, 25, 30 e 40?",
+      "options": [
+        "12",
+        "21",
+        "25",
+        "18,5"
+      ],
+      "answer": "D",
+      "why": "Com seis observações ordenadas, a mediana é a média da terceira e da quarta: (12 + 25) / 2."
+    },
+    {
+      "id": "cmc-16",
+      "cat": "Conhecimentos Gerais e Legislação Municipal",
+      "topic": "História de Carapicuíba",
+      "q": "Em que ano, segundo o histórico do município, Carapicuíba se tornou município após o processo de emancipação?",
+      "options": [
+        "1988",
+        "1937",
+        "1965",
+        "1940"
+      ],
+      "answer": "C",
+      "why": "O histórico publicado pela Prefeitura registra a emancipação em 26 de março de 1965. Fonte: carapicuiba.sp.gov.br/portal/servicos/1002/historico/."
+    },
+    {
+      "id": "cmc-17",
+      "cat": "Conhecimentos Gerais e Legislação Municipal",
+      "topic": "Patrimônio local",
+      "q": "Qual bem cultural de Carapicuíba é apresentado pela Carta de Serviços como tombado em 1940 pelo órgão federal de patrimônio?",
+      "options": [
+        "O Parque da Independência.",
+        "O Mosteiro de São Bento.",
+        "A Estação da Luz.",
+        "A Aldeia de Carapicuíba."
+      ],
+      "answer": "D",
+      "why": "A Carta de Serviços da Prefeitura registra o tombamento da Aldeia em 1940. Fonte: carapicuiba.sp.gov.br/portal/carta-servicos/121/."
+    },
+    {
+      "id": "cmc-18",
+      "cat": "Conhecimentos Gerais e Legislação Municipal",
+      "topic": "Regimento Interno",
+      "q": "Qual norma indicada no edital dispõe sobre o Regimento Interno da Câmara Municipal?",
+      "options": [
+        "Lei Municipal nº 1.619/1993.",
+        "Resolução nº 004/1990.",
+        "Lei Federal nº 12.965/2014.",
+        "Lei Federal nº 13.709/2018."
+      ],
+      "answer": "B",
+      "why": "O preâmbulo do edital identifica a Resolução nº 004/1990 como o Regimento Interno da Câmara."
+    },
+    {
+      "id": "cmc-19",
+      "cat": "Conhecimentos Gerais e Legislação Municipal",
+      "topic": "Regime jurídico municipal",
+      "q": "Qual norma do programa dispõe sobre o regime estatutário dos servidores da administração direta, autarquias e fundações públicas do município?",
+      "options": [
+        "Resolução nº 004/1990.",
+        "Resolução nº 79/2013.",
+        "Lei Federal nº 13.709/2018.",
+        "Lei Municipal nº 1.619/1993."
+      ],
+      "answer": "D",
+      "why": "O edital identifica a Lei 1.619/1993 como a norma do Regime Jurídico Único Estatutário da administração municipal mencionada."
+    },
+    {
+      "id": "cmc-20",
+      "cat": "Conhecimentos Gerais e Legislação Municipal",
+      "topic": "Estrutura administrativa da Câmara",
+      "q": "Qual ato indicado no edital trata da organização administrativa, do quadro de pessoal e dos vencimentos dos servidores da Câmara?",
+      "options": [
+        "Resolução nº 79/2013.",
+        "Resolução nº 004/1990.",
+        "Lei Federal nº 12.965/2014.",
+        "Lei Federal nº 13.709/2018."
+      ],
+      "answer": "A",
+      "why": "O preâmbulo do edital atribui esses assuntos à Resolução nº 79/2013."
+    },
+    {
+      "id": "cmc-21",
+      "cat": "Conhecimentos Específicos",
+      "topic": "Armazenamento",
+      "q": "Uma estação usa HD e leva muito tempo para iniciar. Os testes mostram leituras aleatórias como gargalo e há memória disponível. Qual troca ataca diretamente esse gargalo?",
+      "options": [
+        "Instalar uma placa de som dedicada.",
+        "Substituir o disco de sistema por um SSD compatível.",
+        "Trocar um teclado USB por um sem fio.",
+        "Aumentar a resolução do monitor."
+      ],
+      "answer": "B",
+      "why": "O SSD tende a oferecer latência menor em acesso aleatório, ao contrário das mudanças nos periféricos citados."
+    },
+    {
+      "id": "cmc-22",
+      "cat": "Conhecimentos Específicos",
+      "topic": "Memória",
+      "q": "Qual componente guarda temporariamente os dados e as instruções que os programas em execução precisam acessar rapidamente?",
+      "options": [
+        "Adaptador de rede",
+        "Dissipador de calor",
+        "Fonte de alimentação",
+        "Memória RAM"
+      ],
+      "answer": "D",
+      "why": "A RAM armazena dados e instruções em uso. Seu conteúdo normalmente se perde quando falta alimentação."
+    },
+    {
+      "id": "cmc-23",
+      "cat": "Conhecimentos Específicos",
+      "topic": "Windows",
+      "q": "Um serviço do Windows está configurado para iniciar automaticamente, mas para logo após o boot. Qual fonte fornece registros do Gerenciador de Controle de Serviços para investigar a falha?",
+      "options": [
+        "Histórico de navegação do usuário.",
+        "Histórico da área de transferência.",
+        "Fila de impressão da estação.",
+        "Log Sistema no Visualizador de Eventos."
+      ],
+      "answer": "D",
+      "why": "Eventos de serviços do Windows são registrados pelo Service Control Manager no log Sistema."
+    },
+    {
+      "id": "cmc-24",
+      "cat": "Conhecimentos Específicos",
+      "topic": "Linux: permissões",
+      "q": "Um arquivo no Linux tem permissões 640. Quais acessos estão atribuídos ao grupo proprietário?",
+      "options": [
+        "Nenhum acesso.",
+        "Leitura e escrita.",
+        "Apenas leitura.",
+        "Leitura e execução."
+      ],
+      "answer": "C",
+      "why": "O algarismo do grupo é 4, que indica leitura. 2 indica escrita e 1 indica execução."
+    },
+    {
+      "id": "cmc-25",
+      "cat": "Conhecimentos Específicos",
+      "topic": "DHCP",
+      "q": "Qual serviço distribui automaticamente endereços IP e parâmetros como gateway e servidores DNS a estações?",
+      "options": [
+        "DHCP",
+        "SMTP",
+        "SSH",
+        "NTP"
+      ],
+      "answer": "A",
+      "why": "O DHCP fornece ao cliente uma configuração de rede por meio de concessões."
+    },
+    {
+      "id": "cmc-26",
+      "cat": "Conhecimentos Específicos",
+      "topic": "DNS",
+      "q": "O acesso de teste por endereço IP funciona, mas a resolução de vários nomes internos falha. Qual hipótese investigar primeiro?",
+      "options": [
+        "Mau contato entre o monitor e o computador.",
+        "Falha na fonte da impressora de rede.",
+        "Defeito na memória de vídeo.",
+        "Configuração ou disponibilidade do resolvedor DNS."
+      ],
+      "answer": "D",
+      "why": "O teste separa conectividade IP de resolução de nomes. Validar o DNS é o primeiro passo coerente com o sintoma."
+    },
+    {
+      "id": "cmc-27",
+      "cat": "Conhecimentos Específicos",
+      "topic": "IPv4",
+      "q": "Quantos endereços de host utilizáveis há em uma sub-rede IPv4 /27 convencional, desconsiderados rede e broadcast?",
+      "options": [
+        "30",
+        "27",
+        "31",
+        "32"
+      ],
+      "answer": "A",
+      "why": "Restam cinco bits de host, o que produz 32 endereços. Reservados rede e broadcast, ficam 30."
+    },
+    {
+      "id": "cmc-28",
+      "cat": "Conhecimentos Específicos",
+      "topic": "IPv6",
+      "q": "Quantos bits tem um endereço IPv6?",
+      "options": [
+        "48",
+        "32",
+        "64",
+        "128"
+      ],
+      "answer": "D",
+      "why": "O endereço IPv6 completo tem 128 bits. Um prefixo /64 frequente não representa o tamanho de um endereço."
+    },
+    {
+      "id": "cmc-29",
+      "cat": "Conhecimentos Específicos",
+      "topic": "Modelo OSI",
+      "q": "Em uma LAN Ethernet, qual equipamento encaminha quadros conforme uma tabela de endereços MAC?",
+      "options": [
+        "Switch de camada 2.",
+        "Hub Ethernet.",
+        "Repetidor simples.",
+        "Modem de linha sem comutação local."
+      ],
+      "answer": "A",
+      "why": "O switch aprende endereços MAC e usa sua tabela para encaminhar quadros. Hubs repetem sinais sem consultar endereços MAC."
+    },
+    {
+      "id": "cmc-30",
+      "cat": "Conhecimentos Específicos",
+      "topic": "TLS e certificados",
+      "q": "Durante uma conexão HTTPS, qual verificação se relaciona diretamente à autenticação do servidor?",
+      "options": [
+        "Validar se o certificado está na cadeia confiável e identifica o nome acessado.",
+        "Comparar a velocidade da rede com a do servidor.",
+        "Confirmar se a estação usa endereço IP privado.",
+        "Verificar se o navegador tem cookies habilitados."
+      ],
+      "answer": "A",
+      "why": "O cliente verifica a cadeia de confiança e o nome do host no certificado. Um canal criptografado por si só não resolve a identidade do destino."
+    },
+    {
+      "id": "cmc-31",
+      "cat": "Conhecimentos Específicos",
+      "topic": "Acesso",
+      "q": "Um prestador precisa consultar apenas os chamados de um setor durante uma semana. Que concessão se alinha ao menor privilégio?",
+      "options": [
+        "Conta compartilhada com acesso amplo de leitura.",
+        "Grupo de leitura restrito ao setor e com expiração ao fim do trabalho.",
+        "Permissão permanente para editar chamados de todos os setores.",
+        "Administrador global com troca mensal de senha."
+      ],
+      "answer": "B",
+      "why": "Menor privilégio limita ações, recursos e período ao necessário para a tarefa."
+    },
+    {
+      "id": "cmc-32",
+      "cat": "Conhecimentos Específicos",
+      "topic": "Phishing",
+      "q": "Uma mensagem com aparência interna pede que a equipe confirme senhas num link. Qual é a primeira resposta adequada da equipe?",
+      "options": [
+        "Abrir o link para verificar visualmente se o formulário parece legítimo.",
+        "Reportar pelo canal interno apropriado e confirmar a solicitação por um contato confiável.",
+        "Informar uma senha antiga para testar o retorno recebido.",
+        "Encaminhar a mensagem com o link a todos os colegas para votação."
+      ],
+      "answer": "B",
+      "why": "O canal oficial permite triagem. A confirmação por contato independente reduz o risco de confiar no remetente ou link falsificado."
+    },
+    {
+      "id": "cmc-33",
+      "cat": "Conhecimentos Específicos",
+      "topic": "Backups",
+      "q": "Qual medida verifica se o backup atende à necessidade de recuperação de arquivos?",
+      "options": [
+        "Medir apenas o tamanho dos arquivos copiados.",
+        "Executar restauração de teste e conferir integridade e tempo de retorno.",
+        "Contar quantos volumes existem no servidor original.",
+        "Conferir se o job exibe 'Concluído' no painel."
+      ],
+      "answer": "B",
+      "why": "Uma execução bem-sucedida de cópia não prova a recuperação. O teste de restauração verifica se os dados são recuperáveis."
+    },
+    {
+      "id": "cmc-34",
+      "cat": "Conhecimentos Específicos",
+      "topic": "Continuidade",
+      "q": "Qual indicador estabelece a perda de dados tolerada, medida como intervalo anterior ao incidente?",
+      "options": [
+        "MTBF",
+        "RTO",
+        "MTTR",
+        "RPO"
+      ],
+      "answer": "D",
+      "why": "RPO é o objetivo de ponto de recuperação. RTO trata do tempo tolerado para retomar o serviço."
+    },
+    {
+      "id": "cmc-35",
+      "cat": "Conhecimentos Específicos",
+      "topic": "Modelagem relacional",
+      "q": "Numa base de chamados, o identificador de setor gravado em cada chamado deve sempre apontar para um setor existente. Qual recurso garante essa relação no banco?",
+      "options": [
+        "Índice não exclusivo.",
+        "Apelido de coluna.",
+        "View sem restrições.",
+        "Chave estrangeira."
+      ],
+      "answer": "D",
+      "why": "A chave estrangeira impõe integridade referencial, impedindo referências a registros inexistentes, conforme a regra definida."
+    },
+    {
+      "id": "cmc-36",
+      "cat": "Conhecimentos Específicos",
+      "topic": "SQL",
+      "q": "Qual cláusula filtra grupos cujo COUNT(*) ultrapassa cinco, após o GROUP BY?",
+      "options": [
+        "ORDER BY",
+        "DISTINCT",
+        "WHERE",
+        "HAVING"
+      ],
+      "answer": "D",
+      "why": "HAVING filtra os grupos depois da agregação. WHERE filtra linhas antes do agrupamento."
+    },
+    {
+      "id": "cmc-37",
+      "cat": "Conhecimentos Específicos",
+      "topic": "Virtualização",
+      "q": "Qual é a função principal de um hipervisor?",
+      "options": [
+        "Gerenciar exclusivamente contas de correio eletrônico.",
+        "Trocar fisicamente os discos da estação.",
+        "Criar e executar máquinas virtuais, gerenciando o acesso aos recursos do host.",
+        "Oferecer apenas resolução de nomes em redes locais."
+      ],
+      "answer": "C",
+      "why": "O hipervisor fornece o ambiente de virtualização de CPU, memória e dispositivos para os sistemas convidados."
+    },
+    {
+      "id": "cmc-38",
+      "cat": "Conhecimentos Específicos",
+      "topic": "ITIL e suporte",
+      "q": "O portal de chamados está indisponível sem manutenção programada. Qual atividade prioriza a restauração do serviço no atendimento inicial?",
+      "options": [
+        "Gerenciamento de ativos de TI.",
+        "Gestão de fornecedores.",
+        "Gestão do catálogo de serviços.",
+        "Gerenciamento de incidentes."
+      ],
+      "answer": "D",
+      "why": "Incidentes são tratados primeiro para restaurar o serviço. Investigar a causa de falhas recorrentes pode exigir gerenciamento de problemas."
+    },
+    {
+      "id": "cmc-39",
+      "cat": "Conhecimentos Específicos",
+      "topic": "Inventário",
+      "q": "Qual registro ajuda a rastrear uma troca de computador preservando a identificação do ativo?",
+      "options": [
+        "Reutilizar a mesma etiqueta em equipamentos ativos de um mesmo tipo.",
+        "Guardar o nome de quem solicitou a troca e descartar os dados do equipamento.",
+        "Identificar as máquinas somente pelo modelo.",
+        "Associar etiqueta patrimonial e número de série ao responsável e registrar a movimentação."
+      ],
+      "answer": "D",
+      "why": "Identificadores individuais e o histórico de movimentação permitem associar um ativo à sua localização, ao responsável e ao ciclo de vida."
+    },
+    {
+      "id": "cmc-40",
+      "cat": "Conhecimentos Específicos",
+      "topic": "LGPD: necessidade",
+      "q": "Um formulário de suporte solicita dados pessoais irrelevantes para resolver chamados. Qual princípio fundamenta limitar a coleta ao mínimo necessário para essa finalidade?",
+      "options": [
+        "Não discriminação.",
+        "Necessidade.",
+        "Livre acesso.",
+        "Transparência."
+      ],
+      "answer": "B",
+      "why": "A Lei 13.709/2018, art. 6º, III, trata da limitação aos dados pertinentes, proporcionais e necessários à finalidade."
+    }
+  ]
+}

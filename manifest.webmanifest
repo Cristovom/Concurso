@@ -1,7 +1,7 @@
 {
-  "name": "Revisa TI — IPREJUN",
+  "name": "Revisa TI",
   "short_name": "Revisa TI",
-  "description": "Flashcards e revisão diária com repetição espaçada para o concurso IPREJUN.",
+  "description": "Simulados, flashcards e revisão diária para os seus concursos.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
