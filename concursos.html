@@ -7,6 +7,7 @@
 #edital details{margin:12px 0}#edital summary{cursor:pointer;font-weight:700}#edital li{margin:5px 0}
 .section-nav{margin:22px 0 26px}.section-nav [aria-current="page"]{border-color:var(--accent);color:var(--accent)}
 #cronograma summary{font-weight:700;cursor:pointer}#cronograma fieldset{border:0;padding:0;margin:16px 0}.checks{display:flex;gap:8px 16px;flex-wrap:wrap}.checks label{display:flex;align-items:center;gap:6px;font-size:14px;margin:0}.checks input{width:auto}.day-block{overflow-wrap:anywhere}.day-block h3{margin:0 0 7px}.day-block .actions{margin-top:10px}.day-block a{color:var(--accent)}#plan-import{width:auto;max-width:100%}#block-form .actions{margin-top:16px}#plan-editor{max-height:90vh;overflow:auto}
+.perf-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(160px,100%),1fr));gap:10px}.metric{font-size:28px}.perf-weeks,.perf-history{list-style:none;padding:0;margin:0}.perf-weeks li,.perf-history li{padding:8px 0;border-bottom:1px solid var(--line);display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px}.perf-weeks meter{width:clamp(60px,16vw,180px);accent-color:var(--accent)}.perf-history b{flex:1 1 260px}#desempenho .card{overflow-wrap:anywhere}#perf-refresh{margin:10px 0}#desempenho th,#desempenho td{padding:7px 4px}
 </style></head><body>
 <main>
   <header class="row">
@@ -15,6 +16,7 @@
   </header>
   <nav class="actions section-nav" aria-label="Concursos">
     <a class="btn" href="#meus-concursos" id="link-personal">Meus concursos</a>
+    <a class="btn" href="#desempenho" id="link-performance">Evolução</a>
     <a class="btn" href="#cronograma" id="link-agenda">Cronograma</a>
     <a class="btn" href="#radar" id="link-radar">Radar</a>
   </nav>
@@ -57,6 +59,19 @@
       </div>
       <p class="notice">Exporte também os históricos e os cartões nos respectivos módulos.</p>
     </section>
+  </section>
+
+  <section id="desempenho" hidden>
+    <h1>Painel de evolução</h1>
+    <p class="muted">Acompanhe as provas, revisões e blocos de estudo registrados neste navegador.</p>
+    <div class="grid">
+      <label>Concurso<select id="perf-profile"><option value="">Todos os concursos</option></select></label>
+      <label>Período<select id="perf-period"><option value="0">Todo o histórico</option><option value="7">Últimos 7 dias</option><option value="30">Últimos 30 dias</option><option value="90">Últimos 90 dias</option></select></label>
+    </div>
+    <button class="btn" id="perf-refresh">Atualizar painel</button>
+    <p class="muted">O aproveitamento divide o total de acertos pelo total de questões das tentativas concluídas. Cada questão vale uma unidade, inclusive as deixadas em branco. A nota com os pesos do edital continua na correção da prova.</p>
+    <p role="status" id="perf-status"></p>
+    <div id="perf-content" class="list"></div>
   </section>
 
   <section id="cronograma" hidden>
@@ -108,6 +123,9 @@
 <script src="./profiles.js"></script>
 <script src="./editais.js"></script>
 <script src="./agenda.js"></script>
+<script src="./bancos.js"></script>
+<script src="./desempenho.js"></script>
+<script src="./painel.js"></script>
 <script src="./cronograma.js"></script>
 <script src="./concursos.js"></script>
 </body></html>

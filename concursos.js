@@ -177,11 +177,12 @@ async function refresh() {
 }
 
 function showSection() {
-  const section = ['#radar','#cronograma'].includes(location.hash) ? location.hash.slice(1) : 'meus-concursos';
-  for (const [id, link] of [['radar','link-radar'],['cronograma','link-agenda'],['meus-concursos','link-personal']]) {
+  const section = ['#radar','#cronograma','#desempenho'].includes(location.hash) ? location.hash.slice(1) : 'meus-concursos';
+  for (const [id, link] of [['desempenho','link-performance'],['radar','link-radar'],['cronograma','link-agenda'],['meus-concursos','link-personal']]) {
     $(id).hidden = section !== id;
     $(link).setAttribute('aria-current', section === id ? 'page' : 'false');
   }
+  if (section === 'desempenho') Painel.open();
   if (section === 'cronograma') Cronograma.open();
 }
 

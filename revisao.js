@@ -76,15 +76,9 @@ const RTReview = (() => {
     const weekly = read(RTProfiles.ls('revisati-weekly-v1', profile));
     const diagnostics = profile === 'iprejun' && read('iprejun-training-v1');
     const official = profile === 'iprejun' && read('revisati-oficiais-v1');
-    async function source(path) {
-      const response = await fetch(path);
-      if (!response.ok) throw Error('Fonte indisponível');
-      return response;
-    }
     const [bank, exams] = await Promise.all([
-      diagnostics?.sessions?.some(s => s?.finishedAt) ? source('./simulados.html').then(r => r.text()).then(html =>
-        JSON.parse(new DOMParser().parseFromString(html, 'text/html').getElementById('bank').textContent)) : [],
-      Object.values(official?.attempts || {}).some(list => list.length) ? source('./provas-data.json').then(r => r.json()) : {}
+      diagnostics?.sessions?.some(s => s?.finishedAt) ? RTBanks.diagnostics() : [],
+      Object.values(official?.attempts || {}).some(list => list.length) ? RTBanks.official() : {}
     ]);
     return collect(profile, weekly, diagnostics, bank, official, exams, catalog);
   }

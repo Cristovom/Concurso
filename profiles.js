@@ -37,21 +37,23 @@
     return keys.some(key => read(key) !== null);
   }
 
-  function hasLegacyFlashcards(id) {
-    return new Promise(resolve => {
-      if (!window.indexedDB) return resolve(false);
-      let request;
-      try { request = indexedDB.open(db(id)); }
-      catch { return resolve(false); }
-      request.onupgradeneeded = () => request.transaction.abort();
-      request.onerror = request.onblocked = () => resolve(false);
+  // Opening a missing database would create it. Abort that upgrade even on browsers
+  // without indexedDB.databases(), so a read never creates a profile or seeds cards.
+  function flashSnapshot(id) {
+    if (!window.indexedDB) return Promise.resolve(null);
+    return new Promise((resolve,reject) => {
+      const request = indexedDB.open(db(id));
+      let missing = false;
+      request.onupgradeneeded = () => { missing = true; request.transaction.abort(); };
+      request.onerror = () => missing ? resolve(null) : reject(request.error);
+      request.onblocked = () => reject(Error('Banco em uso por outra aba.'));
       request.onsuccess = () => {
         const connection = request.result;
         try {
-          const lookup = connection.transaction('state', 'readonly').objectStore('state').get('main');
-          lookup.onsuccess = () => resolve(Boolean(lookup.result));
-          lookup.onerror = () => resolve(false);
-        } catch { resolve(false); }
+          const lookup = connection.transaction('state','readonly').objectStore('state').get('main');
+          lookup.onsuccess = () => resolve(lookup.result ?? null);
+          lookup.onerror = () => reject(lookup.error);
+        } catch (error) { reject(error); }
         finally { connection.close(); }
       };
     });
@@ -65,7 +67,7 @@
 
   function ready() {
     initialization ??= Promise.all(legacy.map(async p => {
-      if (!get(p.id) && await hasLegacyFlashcards(p.id)) recovered.add(p.id);
+      if (!get(p.id) && await flashSnapshot(p.id).catch(() => null)) recovered.add(p.id);
     }));
     return initialization;
   }
@@ -105,5 +107,5 @@
     return false;
   }
 
-  window.RTProfiles = {all, ready, get, active, select, put, create, ls, db, url, validId, legacyAccess};
+  window.RTProfiles = {all, ready, flashSnapshot, get, active, select, put, create, ls, db, url, validId, legacyAccess};
 })();
