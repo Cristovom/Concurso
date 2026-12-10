@@ -1,7 +1,7 @@
-// Revisa TI v1.6.0: update in place, precache core, optional offline PDF caching.
-const CACHE='revisati-core-v1.6.0';
-const CORE=['./','./index.html','./provas.html','./provas-data.json','./simulados.html','./semanais.html','./resgate.html','./profiles.js','./concursos.html','./concursos.js','./editais.js','./radar.json','./packs/catalogo.json','./packs/semana-01.json','./packs/carapicuiba-01.json','./version.json','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
-self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
+// Revisa TI v1.7.0: update in place, precache core, optional offline PDF caching.
+const CACHE='revisati-core-v1.7.0';
+const CORE=['./','./index.html','./provas.html','./provas-data.json','./simulados.html','./semanais.html','./resgate.html','./profiles.js','./revisao.js','./concursos.html','./concursos.js','./editais.js','./radar.json','./packs/catalogo.json','./packs/semana-01.json','./packs/carapicuiba-01.json','./version.json','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
+self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE.map(path=>new Request(path,{cache:'reload'})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>(k.startsWith('revisati-core-')&&k!==CACHE)||(k.startsWith('revisati-iprejun-'))).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',event=>{
  const request=event.request,url=new URL(request.url);
@@ -26,8 +26,12 @@ self.addEventListener('fetch',event=>{
    if(response.ok&&response.status===200){const copy=response.clone(),c=await caches.open(CACHE);c.put(request,copy).catch(()=>{})}
    return response;
   }catch(e){
-   const cached=await caches.match(request,{ignoreSearch:true});if(cached)return cached;
-   if(request.mode==='navigate'){const fallback=await caches.match('./index.html');if(fallback)return fallback}
+   const core=await caches.open(CACHE);
+   const canonical=new URL(request.url);
+   canonical.search='';
+   const cached=await core.match(canonical.href)||await core.match(request);
+   if(cached)return cached;
+   if(request.mode==='navigate'){const fallback=await core.match('./index.html');if(fallback)return fallback}
    throw e;
   }
  })());
