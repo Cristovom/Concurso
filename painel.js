@@ -1,7 +1,7 @@
 const Painel = (() => {
   const M = RTPerformance;
   let snapshots = [], latest = 0;
-  const read = key => JSON.parse(localStorage.getItem(key) || 'null');
+  const read = key => JSON.parse(RTSpace.store.getItem(key) || 'null');
   const percent = (hits,total) => total ? new Intl.NumberFormat('pt-BR',{maximumFractionDigits:1}).format(100*hits/total)+'%' : '—';
 
   async function loadProfile(profile,agenda) {

@@ -16,7 +16,7 @@ const RTAgenda = (() => {
     Number.isInteger(b.minutes) && b.minutes >= 5 && b.minutes <= 480 && typeof b.done === 'boolean';
 
   function read(date) {
-    const raw = localStorage.getItem(prefix + date);
+    const raw = RTSpace.store.getItem(prefix + date);
     if (raw === null) return null;
     const block = JSON.parse(raw);
     if (!validBlock(block) || block.date !== date) throw Error('Bloco inválido no armazenamento para ' + date);
@@ -24,10 +24,10 @@ const RTAgenda = (() => {
   }
   function write(block) {
     if (!validBlock(block)) throw Error('Confira data, horário, duração e tema.');
-    localStorage.setItem(prefix + block.date, JSON.stringify(block));
+    RTSpace.store.setItem(prefix + block.date, JSON.stringify(block));
   }
   function entries() {
-    return Object.keys(localStorage).filter(k => k.startsWith(prefix)).sort().map(k => read(k.slice(prefix.length)));
+    return RTSpace.store.keys().filter(k => k.startsWith(prefix)).sort().map(k => read(k.slice(prefix.length)));
   }
 
   function suggest({week, today, profiles, weekdays, minutes, time, existing}) {

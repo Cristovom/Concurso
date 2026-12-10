@@ -24,7 +24,7 @@ function isHttps(value) {
 const materialsKey = id => P.ls('revisati-materials-v1', id);
 function materials(id) {
   try {
-    const list = JSON.parse(localStorage.getItem(materialsKey(id)));
+    const list = JSON.parse(RTSpace.store.getItem(materialsKey(id)));
     return Array.isArray(list) ? list.filter(item => item && typeof item === 'object') : [];
   } catch { return []; }
 }
@@ -234,7 +234,7 @@ function saveMaterial(event) {
   if (!isHttps(url)) return alert('Use um endereço HTTPS válido.');
   const list = materials(active.id);
   list.push({title: $('mat-title').value.trim(), kind: $('mat-kind').value, url});
-  localStorage.setItem(materialsKey(active.id), JSON.stringify(list));
+  RTSpace.store.setItem(materialsKey(active.id), JSON.stringify(list));
   event.target.reset();
   renderMaterials();
 }
@@ -266,7 +266,7 @@ async function importMetadata(event) {
       for (const item of imported) {
         if (item && isHttps(item.url) && !existing.some(old => old.url === item.url && old.title === item.title)) existing.push(item);
       }
-      localStorage.setItem(materialsKey(profile.id), JSON.stringify(existing));
+      RTSpace.store.setItem(materialsKey(profile.id), JSON.stringify(existing));
     }
     active = P.active();
     renderProfiles();
@@ -302,7 +302,7 @@ async function init() {
     if (button.dataset.remove !== undefined && active && confirm('Remover esta referência?')) {
       const list = materials(active.id);
       list.splice(Number(button.dataset.remove), 1);
-      localStorage.setItem(materialsKey(active.id), JSON.stringify(list));
+      RTSpace.store.setItem(materialsKey(active.id), JSON.stringify(list));
       renderMaterials();
     }
   });

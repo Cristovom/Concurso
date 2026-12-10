@@ -72,7 +72,7 @@ const RTReview = (() => {
   }
 
   async function load(profile, catalog) {
-    const read = key => JSON.parse(localStorage.getItem(key) || 'null');
+    const read = key => JSON.parse(RTSpace.store.getItem(key) || 'null');
     const weekly = read(RTProfiles.ls('revisati-weekly-v1', profile));
     const diagnostics = profile === 'iprejun' && read('iprejun-training-v1');
     const official = profile === 'iprejun' && read('revisati-oficiais-v1');

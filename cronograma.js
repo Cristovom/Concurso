@@ -48,7 +48,7 @@ const Cronograma = (() => {
       const blocks = A.suggest({week:selectedWeek, today:today(), profiles:P.all().filter(p => ids.includes(p.id)),
         weekdays, minutes, time, existing:A.dates(selectedWeek).map(A.read).filter(Boolean)});
       for (const block of blocks) A.write(block);
-      localStorage.setItem(prefKey, JSON.stringify({ids,weekdays,minutes,time}));
+      RTSpace.store.setItem(prefKey, JSON.stringify({ids,weekdays,minutes,time}));
       return blocks.length ? `${blocks.length} bloco(s) incluído(s).` : 'Nenhum dia livre atende aos critérios desta semana.';
     });
   }
@@ -74,7 +74,7 @@ const Cronograma = (() => {
     if (button.dataset.do === 'remove' && !confirm('Remover o bloco de ' + fmt(date) + '?')) return;
     change(() => {
       if (JSON.stringify(A.read(date)) !== JSON.stringify(original)) throw Error('O bloco mudou em outra aba. Confira a semana.');
-      if (button.dataset.do === 'remove') localStorage.removeItem(A.prefix + date);
+      if (button.dataset.do === 'remove') RTSpace.store.removeItem(A.prefix + date);
       else A.write({...original,done:button.dataset.done !== 'true'});
     });
   }
@@ -134,10 +134,10 @@ const Cronograma = (() => {
       $('week-days').onclick = event => { try { dayAction(event); } catch (e) { msg(e.message); } };
       $('plan-export').onclick = () => { try { exportPlan(); } catch (e) { msg(e.message); } };
       $('plan-import').onchange = importPlan;
-      window.addEventListener('storage', e => { if (e.key?.startsWith(A.prefix) && location.hash === '#cronograma') refresh(); });
+      window.addEventListener('storage', e => { if (e.key?.startsWith(RTSpace.current + A.prefix) && location.hash === '#cronograma') refresh(); });
     }
     let prefs;
-    try { prefs = JSON.parse(localStorage.getItem(prefKey)); } catch { /* use initial form values */ }
+    try { prefs = JSON.parse(RTSpace.store.getItem(prefKey)); } catch { /* use initial form values */ }
     const profiles = P.all();
     $('plan-profiles').innerHTML = profiles.length ? profiles.map(p => check(p.id,p.name,Array.isArray(prefs?.ids) ?
       prefs.ids.includes(p.id) : p.id !== 'trf' && p.status !== 'Concluído' && !!RTEditais.forProfile(p))).join('') :

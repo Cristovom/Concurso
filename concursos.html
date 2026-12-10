@@ -15,6 +15,7 @@
     <a id="back" class="btn" href="./index.html" hidden>Voltar ao estudo</a>
   </header>
   <nav class="actions section-nav" aria-label="Concursos">
+    <a class="btn" href="./conta.html">Conta e sincronização</a>
     <a class="btn" href="#meus-concursos" id="link-personal">Meus concursos</a>
     <a class="btn" href="#desempenho" id="link-performance">Evolução</a>
     <a class="btn" href="#cronograma" id="link-agenda">Cronograma</a>
@@ -120,7 +121,7 @@
 <div class="actions"><button class="btn primary">Salvar bloco</button><button class="btn" type="button" id="block-cancel">Cancelar</button></div>
 </form></dialog>
 <dialog id="editor"><form id="editor-form"><h2 id="edit-title">Novo concurso</h2><input type="hidden" id="pid"><input type="hidden" id="pcatalog"><label for="pname">Nome do concurso</label><input id="pname" required maxlength="90"><label for="pedital">Edital vinculado</label><select id="pedital"></select><label for="prole">Cargo / especialidade</label><input id="prole" maxlength="200"><div class="grid"><div><label for="pboard">Banca</label><input id="pboard" maxlength="60"></div><div><label for="pdate">Data da prova</label><input id="pdate" type="date"></div></div><div class="grid"><div><label for="parea">Área</label><select id="parea"><option value="ti">TI geral</option><option value="tribunais">Tribunais · TI</option></select></div><div><label for="pstatus">Situação pessoal</label><select id="pstatus"><option>Planejamento</option><option>Em preparação</option><option>Inscrito</option><option>Concluído</option></select></div></div><div class="actions" style="margin-top:18px"><button class="btn primary">Salvar</button><button class="btn" type="button" id="cancel">Cancelar</button></div></form></dialog>
-<script src="./profiles.js"></script>
+<script src="./espaco.js"></script><script src="./profiles.js"></script>
 <script src="./editais.js"></script>
 <script src="./agenda.js"></script>
 <script src="./bancos.js"></script>

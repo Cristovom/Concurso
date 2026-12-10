@@ -13,11 +13,11 @@
 
   const validId = value => typeof value === 'string' && /^[a-z0-9][a-z0-9-]{0,63}$/.test(value);
   const ls = (base, id) => id === 'iprejun' ? base : base + '::' + id;
-  const db = id => id === 'iprejun' ? 'revisati-iprejun-db' : 'revisati-concurso-db-' + id;
+  const db = (id,scope=RTSpace.current) => scope + (id === 'iprejun' ? 'revisati-iprejun-db' : 'revisati-concurso-db-' + id);
   const url = (page, id) => './' + page + (id ? '?profile=' + encodeURIComponent(id) : '');
 
   function read(key) {
-    try { return localStorage.getItem(key); }
+    try { return RTSpace.store.getItem(key); }
     catch { return null; }
   }
 
@@ -39,10 +39,10 @@
 
   // Opening a missing database would create it. Abort that upgrade even on browsers
   // without indexedDB.databases(), so a read never creates a profile or seeds cards.
-  function flashSnapshot(id) {
+  function flashSnapshot(id,scope=RTSpace.current) {
     if (!window.indexedDB) return Promise.resolve(null);
     return new Promise((resolve,reject) => {
-      const request = indexedDB.open(db(id));
+      const request = indexedDB.open(db(id,scope));
       let missing = false;
       request.onupgradeneeded = () => { missing = true; request.transaction.abort(); };
       request.onerror = () => missing ? resolve(null) : reject(request.error);
@@ -83,14 +83,14 @@
 
   function select(id) {
     if (!get(id)) throw Error('Concurso não encontrado.');
-    localStorage.setItem(activeKey, id);
+    RTSpace.store.setItem(activeKey, id);
     return id;
   }
 
   function put(profile) {
     if (!validId(profile.id) || !profile.name?.trim()) throw Error('Nome ou identificador inválido.');
     const profiles = all().filter(p => p.id !== profile.id);
-    localStorage.setItem(key, JSON.stringify([...profiles, profile]));
+    RTSpace.store.setItem(key, JSON.stringify([...profiles, profile]));
     return profile;
   }
 

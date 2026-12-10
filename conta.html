@@ -1,0 +1,23 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0b1120"><title>Conta e sincronização · Revisa TI</title><link rel="manifest" href="./manifest.webmanifest">
+<style>
+:root{color-scheme:dark;font:16px/1.5 system-ui;background:#0b1120;color:#eef3fa}*{box-sizing:border-box}body{margin:auto;max-width:760px;padding:24px 16px 64px}a{color:#81e4c4}h1{line-height:1.12}section{border:1px solid #334256;background:#151f30;border-radius:14px;padding:18px;margin:16px 0}h2{font-size:1.2rem;margin:0}p{color:#c2cddd}input,select,button{padding:10px;border:1px solid #40536a;border-radius:9px;background:#1c2a3b;color:inherit;font:inherit}button{cursor:pointer}button.primary{background:#71debb;color:#10271f;font-weight:700}button:disabled{opacity:.55}label{display:block;margin:10px 0}input,select{display:block;max-width:100%;width:100%}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}#msg{min-height:1.5em;color:#f5d695}[hidden]{display:none!important}summary{cursor:pointer}a:focus-visible,button:focus-visible{outline:2px solid #71debb}
+</style></head><body>
+<a href="./concursos.html">← Meus concursos</a><h1>Conta e sincronização</h1>
+<p id="identity"></p><p role="status" id="msg"></p>
+<section id="signin"><h2>Acessar a conta</h2><p>Entre na mesma aba em que vai estudar. Use um perfil de navegador pessoal. Os arquivos e dados locais ficam disponíveis para quem tem acesso ao armazenamento do navegador.</p><p id="setup"></p><form id="access">
+<label>Usuário (letras minúsculas, números, ponto, hífen ou sublinhado)<input id="name" required minlength="3" maxlength="64" pattern="[a-z0-9._\-]{3,64}" autocapitalize="none" autocomplete="username"></label>
+<label>Senha (mínimo de 12 caracteres)<input type="password" id="password" required minlength="12" maxlength="256" autocomplete="current-password"></label>
+<div class="actions"><button class="primary" value="login">Entrar</button><button value="register">Criar conta</button></div></form></section>
+<section id="online" hidden><h2>Backup da conta</h2><p>Ao trocar de dispositivo, sincronize ao terminar o estudo e novamente antes de continuar no outro. Cada envio guarda uma versão recuperável.</p>
+<div class="actions"><button class="primary" id="sync">Sincronizar agora</button><button id="logout">Sair desta aba</button></div>
+<p id="last"></p>
+<details><summary>Histórico de versões</summary><button id="list">Carregar versões</button>
+<label>Versão para recuperar<select id="versions"></select></label><div class="actions"><button id="restore">Recuperar no dispositivo</button><button id="publish">Enviar cópia local como nova versão</button></div></details></section>
+<section><h2>Cópia no dispositivo</h2><p>O arquivo integral inclui perfis, referências, diagnósticos, provas, simulados semanais, flashcards e cronograma. Guarde o JSON em local privado.</p>
+<button id="export">Baixar backup integral</button><div id="private" hidden>
+<label>Recuperar um backup JSON nesta conta<input type="file" id="file" accept=".json,application/json"></label>
+<button id="undo" hidden>Voltar à cópia local anterior</button>
+</div></section>
+<section id="legacy" hidden><h2>Trazer o histórico anterior</h2><p>Use esta opção no navegador em que você já estudava, com a sua conta aberta. A cópia original fica guardada neste dispositivo. Depois, use Sincronizar agora para enviar os dados.</p><button id="adopt">Copiar meu histórico para esta conta</button></section>
+<script src="./espaco.js"></script><script src="./profiles.js"></script><script src="./sync-config.js"></script><script src="./backup.js"></script><script src="./conta.js"></script>
+</body></html>
